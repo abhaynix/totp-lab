@@ -1,24 +1,21 @@
 # TOTP Lab
 
-A learning authenticator for TOTP (RFC 6238). FastAPI computes the codes with the Python
-standard library; React shows the live code, verification, and every step of the math.
+A learning authenticator for TOTP (RFC 6238). A Rust (axum) server computes the codes with the RustCrypto
+`hmac` and `sha1` crates; React shows the live code, verification, and every step of the math.
 
 ## Requirements
 
-- Python 3.10+
+- Rust (current stable)
 - Node.js 20.19+ or 22.12+
 
 ## Run the backend
 
 ```bash
 cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000 --no-access-log
+cargo run --release
 ```
 
-API docs: http://localhost:8000/docs
+The API listens on http://127.0.0.1:8000. Set `PORT` to change the port.
 
 ## Run the frontend
 
@@ -35,7 +32,7 @@ Open http://localhost:5173. To use a different API address, set `VITE_API_URL`.
 ## Checks
 
 ```bash
-cd backend && pip install -r requirements-dev.txt && python -m pytest
+cd backend && cargo clippy --all-targets -- -D warnings && cargo test
 cd frontend && npm run lint && npm run build
 ```
 
