@@ -8,7 +8,7 @@ async function request(path, options) {
       ...options,
     })
   } catch {
-    throw new Error(`Backend is offline. Start FastAPI at ${BASE_URL || window.location.origin}.`)
+    throw new Error(`Backend is offline. Start the API at ${BASE_URL || window.location.origin}.`)
   }
   const body = await response.json().catch(() => null)
   if (!response.ok || !body) {

@@ -1,6 +1,5 @@
 .skills/
-__pycache__/
-.venv/
-.pytest_cache/
+target/
 node_modules/
 dist/
+__pycache__/
