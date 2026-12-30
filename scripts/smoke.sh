@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # End-to-end check of a running stack: page, setup, current, verify, and no secret in logs.
 set -euo pipefail
-base="${1:-http://localhost:8080}"
+base="${1:-http://localhost:8081}"
 
 curl -fsS "$base/" | grep -q '<title>TOTP Lab</title>'
 secret=$(curl -fsS -X POST "$base/api/totp/setup" -H 'Content-Type: application/json' -d '{}' | jq -er .secret)

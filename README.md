@@ -9,11 +9,11 @@ A learning authenticator for TOTP (RFC 6238). A Rust (axum) server computes the 
 docker compose up -d --build
 ```
 
-Open http://localhost:8080. Set `APP_PORT` to publish a different port, for example
+Open http://localhost:8081. Set `APP_PORT` to publish a different port, for example
 `APP_PORT=9000 docker compose up -d --build`. To check a running stack (needs `curl` and `jq`):
 
 ```bash
-./scripts/smoke.sh http://localhost:8080
+./scripts/smoke.sh http://localhost:8081
 ```
 
 On a public server, put HTTPS in front of the `web` service. Copy buttons work only on HTTPS
