@@ -3,6 +3,23 @@
 A learning authenticator for TOTP (RFC 6238). FastAPI computes the codes with the Python
 standard library; React shows the live code, verification, and every step of the math.
 
+## Run with Docker
+
+```bash
+docker compose up -d --build
+```
+
+Open http://localhost:8080. Set `APP_PORT` to publish a different port, for example
+`APP_PORT=9000 docker compose up -d --build`. To check a running stack (needs `curl` and `jq`):
+
+```bash
+./scripts/smoke.sh http://localhost:8080
+```
+
+On a public server, put HTTPS in front of the `web` service. Copy buttons work only on HTTPS
+or localhost, and the secret must not travel in clear text. Keep the server clock synced (NTP).
+If your proxy logs request URLs, turn that off for `/api/`.
+
 ## Requirements
 
 - Python 3.10+
